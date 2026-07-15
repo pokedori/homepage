@@ -2,7 +2,7 @@ services:
   python-dev:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: python-container/Dockerfile
     image: test-python-dev:latest
     container_name: test-python-dev
     working_dir: /python-container
@@ -13,3 +13,24 @@ services:
     stdin_open: true
     tty: true
     command: ["/python-container/start_python.sh"]
+
+  react-dev:
+    build:
+      context: .
+      dockerfile: react-container/Dockerfile
+    image: test-react-dev:latest
+    container_name: test-react-dev
+    working_dir: /react-container
+    volumes:
+      - ./react-container:/react-container
+      - react-node-modules:/react-container/node_modules
+    env_file:
+      - .env
+    ports:
+      - "5173:5173"
+    stdin_open: true
+    tty: true
+    command: ["/react-container/start_react.sh"]
+
+volumes:
+  react-node-modules:

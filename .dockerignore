@@ -4,6 +4,8 @@ __pycache__/
 *.pyd
 .venv/
 venv/
+react-container/node_modules/
+react-container/dist/
 .git/
 .gitignore
 .DS_Store
