@@ -2,6 +2,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV_DIR="/python-container/.venv"
+VENV_PYTHON="${VENV_DIR}/bin/python"
 LOCK_REQUIREMENTS_FILE="${SCRIPT_DIR}/requirements.lock.txt"
 REQUIREMENTS_FILE="${SCRIPT_DIR}/requirements.txt"
 
@@ -24,13 +26,22 @@ REQUIREMENTS_FILE="${SCRIPT_DIR}/requirements.txt"
 # 作業ディレクトリを共有フォルダに移動する
 cd /python-container
 
+# プロジェクト専用の仮想環境を用意し、以後の python/pip はそこを使う
+if [ ! -x "${VENV_PYTHON}" ]; then
+  echo "Creating project virtual environment at ${VENV_DIR}..."
+  python -m venv "${VENV_DIR}"
+fi
+
+# shellcheck disable=SC1091
+. "${VENV_DIR}/bin/activate"
+
 # lock ファイルを優先し、なければ通常の requirements.txt を使う
 if [ -f "${LOCK_REQUIREMENTS_FILE}" ]; then
   echo "Installing Python dependencies from requirements.lock.txt..."
-  pip install -r "${LOCK_REQUIREMENTS_FILE}"
+  python -m pip install -r "${LOCK_REQUIREMENTS_FILE}"
 elif [ -f "${REQUIREMENTS_FILE}" ]; then
   echo "Installing Python dependencies from requirements.txt..."
-  pip install -r "${REQUIREMENTS_FILE}"
+  python -m pip install -r "${REQUIREMENTS_FILE}"
 fi
 
 # 初期化が完了したことを通知する

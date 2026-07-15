@@ -8,8 +8,12 @@ services:
     working_dir: /python-container
     volumes:
       - ./python-container:/python-container
+      - python-venv:/python-container/.venv
     env_file:
       - .env
+    environment:
+      VIRTUAL_ENV: ${PYTHON_VIRTUAL_ENV}
+      PATH: ${PYTHON_PATH}
     stdin_open: true
     tty: true
     command: ["/python-container/start_python.sh"]
@@ -33,4 +37,5 @@ services:
     command: ["/react-container/start_react.sh"]
 
 volumes:
+  python-venv:
   react-node-modules:
