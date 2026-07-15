@@ -1,0 +1,13 @@
+services:
+  python-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: test-python-dev:latest
+    container_name: test-python-dev
+    working_dir: /python-container
+    volumes:
+      - .:/python-container
+    stdin_open: true
+    tty: true
+    command: ["/python-container/python_start.sh"]
