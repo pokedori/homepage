@@ -11,3 +11,4 @@ ipykernel==7.3.0
 jupyterlab==4.6.1
 python-dotenv==1.2.2
 requests==2.34.2
+Django==6.0.7
