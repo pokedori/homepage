@@ -7,7 +7,9 @@ services:
     container_name: test-python-dev
     working_dir: /python-container
     volumes:
-      - .:/python-container
+      - ./python-container:/python-container
+    env_file:
+      - .env
     stdin_open: true
     tty: true
     command: ["/python-container/start_python.sh"]

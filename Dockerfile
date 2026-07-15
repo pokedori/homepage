@@ -1,8 +1,11 @@
 FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+# `__pycache__` や `.pyc` を生成しない。コンテナ内の不要ファイルを減らせる。
+# Python の標準出力/標準エラー出力をバッファしない。`docker logs` に即時反映されやすい。
+# `pip` のダウンロードキャッシュを残さない。イメージやコンテナ内の余計な容量を抑えられる。
+# ENV PYTHONDONTWRITEBYTECODE=1
+# ENV PYTHONUNBUFFERED=1
+# ENV PIP_NO_CACHE_DIR=1
 
 WORKDIR /python-container
 
