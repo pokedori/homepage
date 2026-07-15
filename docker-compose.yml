@@ -10,4 +10,4 @@ services:
       - .:/python-container
     stdin_open: true
     tty: true
-    command: ["/python-container/python_start.sh"]
+    command: ["/python-container/start_python.sh"]
