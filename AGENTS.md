@@ -13,6 +13,7 @@
 ## Python And Package Commands
 
 - Run `python` commands inside the Docker container, not on the host.
+- Inside the container, assume the project virtual environment has been activated with `. /python-container/.venv/bin/activate` before running `python`, `pip`, or related commands.
 - Prefer `docker compose exec python-dev python ...` for Python execution.
 - Example: `docker compose exec python-dev python main.py`
 - Example: `docker compose exec python-dev python -m pytest`
