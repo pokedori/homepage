@@ -8,7 +8,6 @@ services:
     working_dir: /python-container
     volumes:
       - ./python-container:/python-container
-      - python-venv:/python-container/.venv
     environment:
       VIRTUAL_ENV: /python-container/.venv
       PATH: /python-container/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -25,13 +24,8 @@ services:
     working_dir: /react-container
     volumes:
       - ./react-container:/react-container
-      - react-node-modules:/react-container/node_modules
     ports:
       - "5173:5173"
     stdin_open: true
     tty: true
     command: ["/react-container/start_react.sh"]
-
-volumes:
-  python-venv:
-  react-node-modules:
