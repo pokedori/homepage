@@ -21,3 +21,6 @@ docker compose exec python-dev django-admin startproject config /python-containe
 
 APIをつくーる！
 docker compose exec python-dev python manage.py startapp api
+
+
+. /python-container/.venv/bin/activateで、.vnevが起動出来る。

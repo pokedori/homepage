@@ -1,8 +1,9 @@
 #
 # develop
 # 初期の起動として確認用のapp.py、Djangoでは利用しないなー
-#
-
+# docker compose exec python-dev python app.pyで動く、動作確認してな
+# パスで、最初に.venv内を見るようにしているので、.venvのpythonを使うようにしている
+# . /python-container/.venv/bin/activateで、.vnevが起動出来る。
 import os
 from pathlib import Path
 
