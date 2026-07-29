@@ -8,6 +8,8 @@ services:
     working_dir: /python-container
     volumes:
       - ./python-container:/python-container
+    ports:
+      - "8000:8000"
     environment:
       VIRTUAL_ENV: /python-container/.venv
       PATH: /python-container/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
