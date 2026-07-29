@@ -14,3 +14,10 @@ pipを使って、requirements.lock.txt 作成する方法は以下
 docker compose exec python-dev sh -lc 'cd /python-container && rm -rf /tmp/lockenv && python -m venv /tmp/lockenv && . /tmp/lockenv/bin/activate && pip install -U pip setuptools wheel && pip install -r requirements.txt && { echo "# Generated from python-container/requirements.txt on $(python --version | awk \"{print \\$2}\")"; echo "# via \`pip freeze\` in the \`python-dev\` container."; pip freeze | sort; } > requirements.lock.txt'
 
 
+Djangoのプロジェクトを追加
+
+docker compose exec python-dev django-admin startproject config /python-container
+
+
+APIをつくーる！
+docker compose exec python-dev python manage.py startapp api
