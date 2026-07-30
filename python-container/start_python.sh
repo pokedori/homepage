@@ -6,6 +6,9 @@ VENV_DIR="/python-container/.venv"
 VENV_PYTHON="${VENV_DIR}/bin/python"
 LOCK_REQUIREMENTS_FILE="${SCRIPT_DIR}/requirements.lock.txt"
 REQUIREMENTS_FILE="${SCRIPT_DIR}/requirements.txt"
+MANAGE_PY_FILE="${SCRIPT_DIR}/manage.py"
+DJANGO_HOST="${DJANGO_HOST:-0.0.0.0}"
+DJANGO_PORT="${DJANGO_PORT:-8000}"
 
 # requirements.lock.txt の更新手順:
 #   1. docker compose up -d python-dev
@@ -47,5 +50,11 @@ fi
 # 初期化が完了したことを通知する
 echo "Python environment is ready."
 
-# コンテナ起動後にそのままシェルを開けるようにする
+# Django プロジェクトがある場合は開発サーバーを自動起動する
+if [ -f "${MANAGE_PY_FILE}" ]; then
+  echo "Starting Django development server at ${DJANGO_HOST}:${DJANGO_PORT}..."
+  exec python manage.py runserver "${DJANGO_HOST}:${DJANGO_PORT}"
+fi
+
+# Django プロジェクトがまだない場合だけシェルを開ける
 exec bash
